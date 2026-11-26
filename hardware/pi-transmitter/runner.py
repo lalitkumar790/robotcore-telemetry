@@ -151,7 +151,7 @@ def main() -> int:
 
     control_key = None
     control_state = None
-    if lora is not None:
+    if lora is not None and os.getenv("ROBOTCORE_SIMPLE_MODE") != "1":
         try:
             control_key = load_pairing_key(os.getenv("ROBOTCORE_PAIRING_KEY_FILE", "/etc/robotcore-pairing.key"))
             state_path = os.getenv("ROBOTCORE_OFFLINE_CONTROL_STATE", str(Path(MISSIONS_DIR) / ".offline-control.json"))
